@@ -31,7 +31,7 @@ function splitKineticTitle() {
 splitKineticTitle();
 
 function initPhotoParallax() {
-  if (!window.matchMedia("(pointer:fine)").matches) return;
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
   document.querySelectorAll(".doctor-card__photo, .article-card").forEach((card) => {
     card.addEventListener("pointermove", (event) => {
       const rect = card.getBoundingClientRect();
@@ -48,8 +48,6 @@ function initPhotoParallax() {
     });
   });
 }
-
-initPhotoParallax();
 
 const doctors = [
   {
@@ -148,7 +146,7 @@ const doctorsGrid = document.querySelector("#doctors-grid");
 
 function renderDoctors(items = doctors) {
   doctorsGrid.innerHTML = items.map((doctor) => `
-    <article class="doctor-card reveal visible">
+    <article class="doctor-card reveal">
       <div class="doctor-card__photo">
         <img src="${doctor.photo}" alt="${doctor.name}, ${doctor.specialty}" loading="lazy">
         <span class="doctor-card__status">Принимает</span>
@@ -221,8 +219,11 @@ if ("IntersectionObserver" in window) {
       entry.target.classList.add("visible");
       observer.unobserve(entry.target);
     });
-  }, {threshold:.12});
-  document.querySelectorAll(".reveal").forEach((element)=>revealObserver.observe(element));
+  }, {rootMargin:"0px 0px -8% 0px",threshold:.08});
+  document.querySelectorAll(".reveal").forEach((element,index)=>{
+    element.style.setProperty("--reveal-delay",`${(index%4)*70}ms`);
+    revealObserver.observe(element);
+  });
 } else {
   document.querySelectorAll(".reveal").forEach((element)=>element.classList.add("visible"));
 }
