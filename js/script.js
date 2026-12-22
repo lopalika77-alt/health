@@ -59,6 +59,7 @@ function initSpecialtyFinder() {
   const search = document.querySelector("#specialty-search");
   const count = document.querySelector("#specialty-count");
   const empty = document.querySelector("#specialty-empty");
+  const resetButton = document.querySelector("#specialty-reset");
   const filters = [...document.querySelectorAll("[data-specialty-filter]")];
   if (!grid || !search || !count || !empty) return;
 
@@ -82,7 +83,12 @@ function initSpecialtyFinder() {
       const meta = document.createElement("div");
       meta.className = "specialty-card__meta";
       const number = specialties.indexOf(specialty) + 1;
-      meta.innerHTML = `<span class="specialty-card__number">${String(number).padStart(2, "0")}</span><span>${specialty.audience}</span>`;
+      const numberLabel = document.createElement("span");
+      numberLabel.className = "specialty-card__number";
+      numberLabel.textContent = String(number).padStart(2, "0");
+      const audience = document.createElement("span");
+      audience.textContent = specialty.audience;
+      meta.append(numberLabel, audience);
 
       const heading = document.createElement("h3");
       heading.textContent = specialty.name;
@@ -95,13 +101,24 @@ function initSpecialtyFinder() {
       note.textContent = "Общий ориентир";
       const link = document.createElement("a");
       link.href = "#visit-guide";
-      link.innerHTML = 'К визиту <span aria-hidden="true">↗</span>';
+      link.append(document.createTextNode("К визиту "));
+      const arrow = document.createElement("span");
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.textContent = "↗";
+      link.append(arrow);
       footer.append(note, link);
       card.append(meta, heading, description, footer);
       grid.append(card);
     });
 
-    count.textContent = `Направлений: ${matches.length}`;
+    const lastTwoDigits = matches.length % 100;
+    const lastDigit = matches.length % 10;
+    const noun = lastDigit === 1 && lastTwoDigits !== 11
+      ? "направление"
+      : lastDigit >= 2 && lastDigit <= 4 && (lastTwoDigits < 12 || lastTwoDigits > 14)
+        ? "направления"
+        : "направлений";
+    count.textContent = `Найдено ${matches.length} ${noun}`;
     empty.hidden = matches.length > 0;
   }
 
@@ -118,12 +135,25 @@ function initSpecialtyFinder() {
     });
   });
 
+  resetButton?.addEventListener("click", () => {
+    search.value = "";
+    selectedFilter = "all";
+    filters.forEach((filter) => {
+      const isActive = filter.dataset.specialtyFilter === "all";
+      filter.classList.toggle("is-active", isActive);
+      filter.setAttribute("aria-pressed", String(isActive));
+    });
+    render();
+    search.focus();
+  });
+
   render();
 }
 
 function initVisitChecklist() {
   const list = document.querySelector("#visit-checklist");
   const progress = document.querySelector("#visit-progress");
+  const progressBar = document.querySelector("#visit-progress-bar");
   const reset = document.querySelector("#visit-reset");
   const print = document.querySelector("#visit-print");
   const modeButtons = [...document.querySelectorAll("[data-visit-type]")];
@@ -148,6 +178,9 @@ function initVisitChecklist() {
     const checkboxes = [...list.querySelectorAll('input[type="checkbox"]')];
     const checkedCount = checkboxes.filter((checkbox) => checkbox.checked).length;
     progress.textContent = `${checkedCount} / ${checkboxes.length}`;
+    progress.setAttribute("aria-valuenow", String(checkedCount));
+    progress.setAttribute("aria-valuemax", String(checkboxes.length));
+    if (progressBar) progressBar.style.width = `${checkboxes.length ? checkedCount / checkboxes.length * 100 : 0}%`;
   }
 
   function renderItems(type) {
@@ -263,25 +296,49 @@ function initNavigation() {
   sections.forEach((section) => sectionObserver.observe(section));
 }
 
-function setContactCaptchaState(isVerified, message) {
+let contactCaptchaVerified = false;
+
+function updateContactSubmitState() {
+  const form = document.querySelector("#contact-form");
+  const submit = document.querySelector("#contact-submit");
+  const status = document.querySelector("#contact-captcha-status");
+  if (!form || !submit || !status) return;
+
+  const isFormValid = form.checkValidity();
+  submit.disabled = !contactCaptchaVerified || !isFormValid;
+  if (contactCaptchaVerified) {
+    status.dataset.state = "verified";
+    status.textContent = isFormValid
+      ? "Проверка пройдена. Можно отправить контакты."
+      : "Проверка пройдена. Заполните имя, корректный email и подтвердите согласие.";
+  }
+}
+
+function setContactCaptchaState(isVerified, message, state) {
+  contactCaptchaVerified = isVerified;
   const submit = document.querySelector("#contact-submit");
   const status = document.querySelector("#contact-captcha-status");
   if (!submit || !status) return;
 
-  submit.disabled = !isVerified;
-  status.textContent = message;
+  if (!isVerified) {
+    submit.disabled = true;
+    status.dataset.state = state;
+    status.textContent = message;
+    return;
+  }
+  updateContactSubmitState();
 }
 
 function onContactTurnstileSuccess() {
-  setContactCaptchaState(true, "Проверка пройдена. Теперь подтвердите согласие и отправьте контакты.");
+  setContactCaptchaState(true);
 }
 
 function onContactTurnstileExpired() {
-  setContactCaptchaState(false, "Срок проверки истёк. Пожалуйста, пройдите её ещё раз.");
+  setContactCaptchaState(false, "Срок проверки истёк. Пожалуйста, дождитесь новой проверки.", "expired");
 }
 
 function onContactTurnstileError() {
-  setContactCaptchaState(false, "Проверка не загрузилась. Попробуйте обновить страницу позже.");
+  setContactCaptchaState(false, "Проверка не загрузилась. Попробуйте обновить страницу позже.", "error");
 }
 
 function initContactForm() {
@@ -298,6 +355,8 @@ function initContactForm() {
   form.action = endpoint;
   form.hidden = false;
   setupStatus.hidden = true;
+  form.addEventListener("input", updateContactSubmitState);
+  form.addEventListener("change", updateContactSubmitState);
 
   const script = document.createElement("script");
   script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
@@ -309,6 +368,7 @@ function initContactForm() {
     }
 
     try {
+      captchaStatus.textContent = "Проверка запущена автоматически. Если Cloudflare попросит, нажмите галочку.";
       window.turnstile.render(captcha, {
         sitekey: siteKey,
         appearance: "always",
@@ -316,7 +376,6 @@ function initContactForm() {
         "expired-callback": onContactTurnstileExpired,
         "error-callback": onContactTurnstileError,
       });
-      captchaStatus.textContent = "Пройдите проверку безопасности, затем подтвердите согласие.";
     } catch (error) {
       onContactTurnstileError();
     }

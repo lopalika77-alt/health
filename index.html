@@ -109,7 +109,7 @@
         </div>
         <p class="finder-count" id="specialty-count" aria-live="polite"></p>
         <div class="specialty-grid" id="specialty-grid"></div>
-        <p class="finder-empty" id="specialty-empty" hidden>Не нашли подходящее направление? Начните с терапевта или семейного врача.</p>
+        <p class="finder-empty" id="specialty-empty" hidden>Не нашли подходящее направление? <button class="finder-empty__reset" id="specialty-reset" type="button">Сбросить фильтры</button> или начните с терапевта либо семейного врача.</p>
         <p class="finder-note"><strong>Важно.</strong> При внезапной сильной боли, одышке, потере сознания или другом угрожающем состоянии звоните 112.</p>
       </div>
     </section>
@@ -129,7 +129,10 @@
         <div class="visit-guide__checklist">
           <div class="checklist__header">
             <div><span class="checklist__label">ВАШ СПИСОК</span><h3>Что взять с собой</h3></div>
-            <span id="visit-progress" aria-live="polite">0 / 4</span>
+            <div class="checklist__progress">
+              <span id="visit-progress" role="progressbar" aria-label="Подготовлено пунктов" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" aria-live="polite">0 / 4</span>
+              <div class="checklist__track" aria-hidden="true"><span id="visit-progress-bar"></span></div>
+            </div>
           </div>
           <ul id="visit-checklist" class="visit-guide__items"></ul>
           <div class="visit-guide__actions">
@@ -234,6 +237,11 @@
         <div class="contact__panel">
           <p class="contact__setup" id="contact-form-setup" role="status">Форма временно недоступна: настройка проверки безопасности ещё не завершена.</p>
           <form id="contact-form" data-endpoint="https://formsubmit.app/f/kp4xv4y6u8" data-sitekey="0x4AAAAAAG8wzt4XtordHJWj" method="post" hidden>
+            <div class="contact__form-heading">
+              <p class="contact__form-kicker">КОРОТКО И ПО ДЕЛУ</p>
+              <h3>Оставьте контакты</h3>
+              <p>Укажите имя и email — этого достаточно, чтобы ответить вам.</p>
+            </div>
             <input type="hidden" name="_subject" value="Обращение с сайта HealthCare">
             <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
             <label class="contact__field">Ваше имя
@@ -242,8 +250,12 @@
             <label class="contact__field">Email для ответа
               <input type="email" name="email" autocomplete="email" maxlength="254" required>
             </label>
-            <div class="contact__captcha" id="contact-turnstile"></div>
-            <p class="contact__captcha-status" id="contact-captcha-status" role="status" aria-live="polite">Загружаем проверку безопасности…</p>
+            <div class="contact__verification">
+              <p class="contact__verification-title">Проверка безопасности</p>
+              <p class="contact__verification-note">Обычно Cloudflare проверяет автоматически. Если появится запрос, нажмите галочку.</p>
+              <div class="contact__captcha" id="contact-turnstile"></div>
+              <p class="contact__captcha-status" id="contact-captcha-status" role="status" aria-live="polite" data-state="checking">Проверка запускается автоматически…</p>
+            </div>
             <label class="contact__consent">
               <input type="checkbox" name="privacy_consent" value="yes" required>
               <span>Я согласен(на) передать имя и email сервису FormSubmit.app для доставки обращения владельцу сайта. Сервис хранит отправленные данные до 30 дней. <a href="https://formsubmit.app/legal/privacy" target="_blank" rel="noopener noreferrer">Политика конфиденциальности FormSubmit.app</a>.</span>
