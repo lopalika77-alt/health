@@ -263,6 +263,68 @@ function initNavigation() {
   sections.forEach((section) => sectionObserver.observe(section));
 }
 
+function setContactCaptchaState(isVerified, message) {
+  const submit = document.querySelector("#contact-submit");
+  const status = document.querySelector("#contact-captcha-status");
+  if (!submit || !status) return;
+
+  submit.disabled = !isVerified;
+  status.textContent = message;
+}
+
+function onContactTurnstileSuccess() {
+  setContactCaptchaState(true, "Проверка пройдена. Теперь подтвердите согласие и отправьте контакты.");
+}
+
+function onContactTurnstileExpired() {
+  setContactCaptchaState(false, "Срок проверки истёк. Пожалуйста, пройдите её ещё раз.");
+}
+
+function onContactTurnstileError() {
+  setContactCaptchaState(false, "Проверка не загрузилась. Попробуйте обновить страницу позже.");
+}
+
+function initContactForm() {
+  const form = document.querySelector("#contact-form");
+  const setupStatus = document.querySelector("#contact-form-setup");
+  const captcha = document.querySelector("#contact-turnstile");
+  const captchaStatus = document.querySelector("#contact-captcha-status");
+  if (!form || !setupStatus || !captcha || !captchaStatus) return;
+
+  const endpoint = form.dataset.endpoint || "";
+  const siteKey = form.dataset.sitekey || "";
+  if (!/^https:\/\/formsubmit\.app\/f\/[A-Za-z0-9_-]+\/?$/.test(endpoint) || !siteKey || siteKey.startsWith("REPLACE_")) return;
+
+  form.action = endpoint;
+  form.hidden = false;
+  setupStatus.hidden = true;
+
+  const script = document.createElement("script");
+  script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+  script.async = true;
+  script.onload = () => {
+    if (!window.turnstile) {
+      onContactTurnstileError();
+      return;
+    }
+
+    try {
+      window.turnstile.render(captcha, {
+        sitekey: siteKey,
+        appearance: "always",
+        callback: onContactTurnstileSuccess,
+        "expired-callback": onContactTurnstileExpired,
+        "error-callback": onContactTurnstileError,
+      });
+      captchaStatus.textContent = "Пройдите проверку безопасности, затем подтвердите согласие.";
+    } catch (error) {
+      onContactTurnstileError();
+    }
+  };
+  script.onerror = onContactTurnstileError;
+  document.head.appendChild(script);
+}
+
 function initAvailabilityCheck() {
   const status = document.querySelector("#site-status");
   if (!status) return;
@@ -310,4 +372,5 @@ initSpecialtyFinder();
 initVisitChecklist();
 initJournalFilters();
 initNavigation();
+initContactForm();
 initAvailabilityCheck();

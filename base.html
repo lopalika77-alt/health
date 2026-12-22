@@ -222,6 +222,37 @@
       </div>
     </section>
 
+    <section class="contact section" id="contact">
+      <div class="container contact__layout">
+        <div class="contact__intro">
+          <p class="eyebrow"><span class="eyebrow__line"></span> ОБРАТНАЯ СВЯЗЬ</p>
+          <h2>Остались <em>вопросы?</em></h2>
+          <p>Оставьте имя и email, если хотите, чтобы владелец сайта связался с вами.</p>
+          <p class="contact__notice">Форма предназначена только для общих вопросов о сайте. Не отправляйте симптомы, диагнозы или другие медицинские сведения.</p>
+        </div>
+        <div class="contact__panel">
+          <p class="contact__setup" id="contact-form-setup" role="status">Форма временно недоступна: настройка проверки безопасности ещё не завершена.</p>
+          <form id="contact-form" data-endpoint="https://formsubmit.app/f/kp4xv4y6u8" data-sitekey="REPLACE_WITH_TURNSTILE_SITE_KEY" method="post" hidden>
+            <input type="hidden" name="_subject" value="Обращение с сайта HealthCare">
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
+            <label class="contact__field">Ваше имя
+              <input type="text" name="name" autocomplete="name" maxlength="100" required>
+            </label>
+            <label class="contact__field">Email для ответа
+              <input type="email" name="email" autocomplete="email" maxlength="254" required>
+            </label>
+            <div class="contact__captcha" id="contact-turnstile"></div>
+            <p class="contact__captcha-status" id="contact-captcha-status" role="status" aria-live="polite">Загружаем проверку безопасности…</p>
+            <label class="contact__consent">
+              <input type="checkbox" name="privacy_consent" value="yes" required>
+              <span>Я согласен(на) передать имя и email сервису FormSubmit.app для доставки обращения владельцу сайта. Сервис хранит отправленные данные до 30 дней. <a href="https://formsubmit.app/legal/privacy" target="_blank" rel="noopener noreferrer">Политика конфиденциальности FormSubmit.app</a>.</span>
+            </label>
+            <button class="button contact__submit" id="contact-submit" type="submit" disabled>Отправить контакты <span aria-hidden="true">→</span></button>
+          </form>
+        </div>
+      </div>
+    </section>
+
     <section class="emergency-banner" aria-labelledby="emergency-title">
       <div class="container emergency-banner__inner">
         <span class="emergency-banner__number">112</span>
@@ -241,6 +272,7 @@
     </div>
     <div class="container footer__bottom">
       <span>Информация на сайте носит общий характер и не заменяет консультацию врача.</span>
+      <a href="#contact">Обратная связь</a>
       <a href="#faq">Частые вопросы</a>
     </div>
   </footer>
