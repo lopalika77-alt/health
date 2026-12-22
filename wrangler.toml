@@ -1,0 +1,8 @@
+# Конфигурация Cloudflare Pages для HealthCare.
+# Сборщик не нужен: публикуется корень репозитория как статика + Pages Function /api/health.
+name = "healthcare-preview"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-22"
+
+[vars]
+SITE_RELEASE = "static-2026-12-22"

@@ -972,3 +972,24 @@ img { display: block; max-width: 100%; }
   #visit-guide .visit-guide__checklist { padding: 0; color: #111; background: #fff; }
   #visit-guide .visit-guide__items label { color: #111; }
 }
+
+.site-status {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 12px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.site-status[data-state="available"] { border-color: var(--green-pale); color: var(--green); }
+.site-status[data-state="checking"] { opacity: .75; }
+.site-status[data-state="unavailable"] { border-color: var(--line); color: var(--ink-soft); }
+
+@media (max-width: 980px) {
+  .site-status { display: none; }
+}

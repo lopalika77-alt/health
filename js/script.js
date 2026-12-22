@@ -263,7 +263,51 @@ function initNavigation() {
   sections.forEach((section) => sectionObserver.observe(section));
 }
 
+function initAvailabilityCheck() {
+  const status = document.querySelector("#site-status");
+  if (!status) return;
+
+  const setState = (state, text) => {
+    status.dataset.state = state;
+    status.textContent = text;
+  };
+
+  if (!("fetch" in window)) {
+    setState("unavailable", "Сайт открыт");
+    return;
+  }
+
+  const controller = typeof AbortController === "function" ? new AbortController() : null;
+  const timeoutId = controller ? window.setTimeout(() => controller.abort(), 4000) : 0;
+
+  fetch("api/health", {
+    method: "GET",
+    headers: { Accept: "application/json" },
+    cache: "no-store",
+    credentials: "omit",
+    signal: controller ? controller.signal : undefined
+  })
+    .then((response) => {
+      if (!response.ok) throw new Error("Unexpected status");
+      return response.json();
+    })
+    .then((data) => {
+      if (!data || data.status !== "ok") throw new Error("Unexpected payload");
+      const release = typeof data.release === "string" && data.release.trim()
+        ? data.release.trim().slice(0, 64)
+        : "";
+      setState("available", release ? "Сайт доступен · версия " + release : "Сайт доступен");
+    })
+    .catch(() => {
+      setState("unavailable", "Сайт открыт");
+    })
+    .finally(() => {
+      if (timeoutId) window.clearTimeout(timeoutId);
+    });
+}
+
 initSpecialtyFinder();
 initVisitChecklist();
 initJournalFilters();
 initNavigation();
+initAvailabilityCheck();

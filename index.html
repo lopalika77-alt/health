@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="HealthCare — навигация по медицинским направлениям, подготовка к визиту и понятные материалы о здоровье.">
+  <title>HealthCare — забота без лишнего шума</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a class="brand" href="#top" aria-label="HealthCare — на главную">
+        <span class="brand__mark" aria-hidden="true">+</span>
+        <span>Health<span>Care</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Открыть меню">
+        <span></span><span></span>
+      </button>
+      <nav class="nav" id="main-nav" aria-label="Основная навигация">
+        <a class="nav__link" href="#care">Наш подход</a>
+        <a class="nav__link" href="#doctors">Специалисты</a>
+        <a class="nav__link" href="#visit-guide">Подготовка</a>
+        <a class="nav__link" href="#journal">Журнал</a>
+      </nav>
+      <span class="site-status" id="site-status" role="status" aria-live="polite" data-state="checking">Проверяем доступность…</span>
+      <a class="button button--small header__button" href="#doctors">Найти направление <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <p class="eyebrow"><span class="eyebrow__line"></span> ЗДОРОВЬЕ — БЕЗ ЛИШНЕГО ШУМА</p>
+          <h1>Понятная забота <em>начинается здесь.</em></h1>
+          <p class="hero__text">Найдите нужное направление, подготовьтесь к консультации и соберите вопросы, которые важно обсудить с врачом.</p>
+          <div class="hero__actions">
+            <a class="button" href="#doctors">К кому обратиться <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="#visit-guide">Подготовиться к визиту <span aria-hidden="true">↓</span></a>
+          </div>
+          <p class="hero__note">Полезные ориентиры для разговора со специалистом. Не замена медицинской консультации.</p>
+        </div>
+        <figure class="hero-visual">
+          <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1400&q=88" alt="Врач обсуждает здоровье с пациентом">
+          <figcaption class="hero-visual__caption">
+            <span class="hero-visual__index">ПЕРВЫЙ ШАГ</span>
+            <strong>Начните с того, что вас беспокоит</strong>
+            <a href="#doctors" aria-label="Перейти к выбору медицинского направления">→</a>
+          </figcaption>
+          <span class="hero-visual__stamp" aria-hidden="true">Забота<br>по делу</span>
+        </figure>
+      </div>
+      <div class="container principle-strip" aria-label="Возможности сайта">
+        <span><b>01</b> Найти направление</span>
+        <span><b>02</b> Подготовиться к визиту</span>
+        <span><b>03</b> Разобраться в вопросах здоровья</span>
+      </div>
+    </section>
+
+    <section class="approach section" id="care">
+      <div class="container approach__grid">
+        <div class="approach__intro">
+          <p class="eyebrow eyebrow--light"><span class="eyebrow__line"></span> НАШ ПОДХОД</p>
+          <h2>Меньше догадок.<br><em>Больше ясности.</em></h2>
+          <p>Хорошая забота начинается не с бесконечного списка советов, а с понятного следующего шага.</p>
+        </div>
+        <div class="approach__list">
+          <article class="approach-item">
+            <span>01</span>
+            <div><h3>Понять, с чего начать</h3><p>Короткий ориентир по медицинским направлениям без попытки поставить диагноз.</p></div>
+            <a href="#doctors" aria-label="Выбрать направление">↗</a>
+          </article>
+          <article class="approach-item">
+            <span>02</span>
+            <div><h3>Подготовиться к разговору</h3><p>Соберите наблюдения, список лекарств и вопросы, чтобы ничего не упустить.</p></div>
+            <a href="#visit-guide" aria-label="Открыть чек-лист подготовки">↗</a>
+          </article>
+          <article class="approach-item">
+            <span>03</span>
+            <div><h3>Сверять информацию</h3><p>Понимайте, где заканчивается общая информация и начинается личная рекомендация врача.</p></div>
+            <a href="#journal" aria-label="Перейти к материалам о здоровье">↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="specialty-finder section" id="doctors">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow__line"></span> НАВИГАТОР ПО НАПРАВЛЕНИЯМ</p>
+            <h2>К какому специалисту <em>обратиться?</em></h2>
+          </div>
+          <p>Выберите направление по теме обращения. Это ориентир для поиска врача, а не диагностика.</p>
+        </div>
+        <div class="finder-tools">
+          <label class="finder-search">
+            <span class="sr-only">Поиск по специальности или теме</span>
+            <span class="finder-search__icon" aria-hidden="true">⌕</span>
+            <input id="specialty-search" type="search" autocomplete="off" placeholder="Например: кожа, ребёнок, сердце">
+            <kbd>НАЙТИ</kbd>
+          </label>
+          <div class="specialty-filters" role="group" aria-label="Фильтр по пациенту">
+            <button type="button" class="filter-chip is-active" data-specialty-filter="all" aria-pressed="true">Все направления</button>
+            <button type="button" class="filter-chip" data-specialty-filter="adult" aria-pressed="false">Взрослым</button>
+            <button type="button" class="filter-chip" data-specialty-filter="child" aria-pressed="false">Детям</button>
+          </div>
+        </div>
+        <p class="finder-count" id="specialty-count" aria-live="polite"></p>
+        <div class="specialty-grid" id="specialty-grid"></div>
+        <p class="finder-empty" id="specialty-empty" hidden>Не нашли подходящее направление? Начните с терапевта или семейного врача.</p>
+        <p class="finder-note"><strong>Важно.</strong> При внезапной сильной боли, одышке, потере сознания или другом угрожающем состоянии звоните 112.</p>
+      </div>
+    </section>
+
+    <section class="visit-guide section" id="visit-guide">
+      <div class="container visit-guide__layout">
+        <div class="visit-guide__intro">
+          <p class="eyebrow eyebrow--light"><span class="eyebrow__line"></span> ПЕРЕД ПРИЁМОМ</p>
+          <h2>Всё важное — <em>под рукой.</em></h2>
+          <p>Отметьте то, что уже подготовили. Список меняется в зависимости от типа консультации.</p>
+          <div class="visit-guide__modes" role="group" aria-label="Выберите тип консультации">
+            <button type="button" class="visit-guide__mode is-active" data-visit-type="first" aria-pressed="true">Первичный приём</button>
+            <button type="button" class="visit-guide__mode" data-visit-type="followup" aria-pressed="false">Повторный приём</button>
+          </div>
+          <p class="visit-guide__privacy">Отметки действуют, пока открыта эта страница. Ничего вводить или отправлять не нужно.</p>
+        </div>
+        <div class="visit-guide__checklist">
+          <div class="checklist__header">
+            <div><span class="checklist__label">ВАШ СПИСОК</span><h3>Что взять с собой</h3></div>
+            <span id="visit-progress" aria-live="polite">0 / 4</span>
+          </div>
+          <ul id="visit-checklist" class="visit-guide__items"></ul>
+          <div class="visit-guide__actions">
+            <button type="button" class="visit-guide__print" id="visit-print">Распечатать список <span aria-hidden="true">↗</span></button>
+            <button type="button" class="visit-guide__reset" id="visit-reset">Сбросить отметки <span aria-hidden="true">↺</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="journal section" id="journal">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow__line"></span> ЖУРНАЛ</p>
+            <h2>Здоровье — <em>понятным языком.</em></h2>
+          </div>
+          <p>Короткие материалы, которые помогают подготовиться к консультации и точнее сформулировать вопросы.</p>
+        </div>
+        <div class="journal-filters" role="group" aria-label="Фильтр материалов">
+          <button type="button" class="filter-chip is-active" data-journal-filter="all" aria-pressed="true">Все материалы</button>
+          <button type="button" class="filter-chip" data-journal-filter="visit" aria-pressed="false">Визит к врачу</button>
+          <button type="button" class="filter-chip" data-journal-filter="results" aria-pressed="false">Результаты</button>
+          <button type="button" class="filter-chip" data-journal-filter="wellbeing" aria-pressed="false">Самочувствие</button>
+        </div>
+        <div class="journal-grid">
+          <article class="article-card article-card--feature" data-article-category="visit">
+            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=85" alt="Разговор врача и пациента" loading="lazy">
+            <div class="article-card__body">
+              <span class="article-card__tag">ПОДГОТОВКА К ВИЗИТУ</span>
+              <h3>Первый приём: как рассказать о главном</h3>
+              <p>Несколько простых опор помогут собрать историю и не забыть важные детали.</p>
+              <details class="article-details">
+                <summary>Открыть памятку <span aria-hidden="true">＋</span></summary>
+                <div><p>Перед встречей запишите, когда появились изменения, что на них влияет, какие лекарства вы принимаете и что хотите уточнить. Возьмите предыдущие заключения, если они у вас есть.</p></div>
+              </details>
+            </div>
+          </article>
+          <article class="article-card" data-article-category="results">
+            <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=900&q=85" alt="Медицинский специалист изучает результаты" loading="lazy">
+            <div class="article-card__body">
+              <span class="article-card__tag">РЕЗУЛЬТАТЫ</span>
+              <h3>Как обсуждать результаты анализов</h3>
+              <p>Референсный интервал, динамика и контекст важнее отдельной цифры.</p>
+              <details class="article-details">
+                <summary>Открыть памятку <span aria-hidden="true">＋</span></summary>
+                <div><p>Сверяйте результат с интервалом на бланке именно вашей лаборатории. На интерпретацию могут влиять возраст, лекарства, подготовка к анализу и самочувствие. Не меняйте лечение по результату без разговора с врачом.</p></div>
+              </details>
+            </div>
+          </article>
+          <article class="article-card" data-article-category="visit">
+            <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=900&q=85" alt="Медицинская консультация" loading="lazy">
+            <div class="article-card__body">
+              <span class="article-card__tag">ВОПРОСЫ ВРАЧУ</span>
+              <h3>Четыре вопроса, которые проясняют план</h3>
+              <p>Уточните цель рекомендаций, сроки и признаки, при которых нужно обратиться за помощью.</p>
+              <details class="article-details">
+                <summary>Открыть список вопросов <span aria-hidden="true">＋</span></summary>
+                <div><ul><li>Какова цель этого шага?</li><li>Когда ждать изменений или повторно связаться?</li><li>На что обратить внимание?</li><li>Что делать, если план не подходит?</li></ul></div>
+              </details>
+            </div>
+          </article>
+          <article class="article-card article-card--text" data-article-category="wellbeing">
+            <div class="article-card__body">
+              <span class="article-card__tag">САМОЧУВСТВИЕ</span>
+              <h3>Наблюдения, которые помогают врачу</h3>
+              <p>Краткие заметки о времени, частоте и обстоятельствах — полезнее, чем пытаться вспомнить всё на приёме.</p>
+              <details class="article-details">
+                <summary>Как вести заметки <span aria-hidden="true">＋</span></summary>
+                <div><p>Фиксируйте только то, что важно для вашего вопроса: когда возникает симптом, как долго длится и что происходит рядом с этим. Не откладывайте срочную помощь ради ведения записей.</p></div>
+              </details>
+            </div>
+          </article>
+        </div>
+        <p class="journal-empty" id="journal-empty" hidden>В этой категории пока нет материалов.</p>
+      </div>
+    </section>
+
+    <section class="faq section" id="faq">
+      <div class="container faq__layout">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__line"></span> ЧАСТЫЕ ВОПРОСЫ</p>
+          <h2>Коротко о <em>важном.</em></h2>
+        </div>
+        <div class="faq-list">
+          <details><summary>Можно ли определить диагноз по материалам сайта?<span>＋</span></summary><p>Нет. Материалы помогают подготовить вопросы и сориентироваться в темах, но диагноз и план лечения определяет медицинский специалист.</p></details>
+          <details><summary>Что делать, если я не знаю, к кому обратиться?<span>＋</span></summary><p>Для нового или общего вопроса часто начинают с терапевта или семейного врача. Навигатор выше поможет посмотреть направления.</p></details>
+          <details><summary>Когда нужно звонить 112?<span>＋</span></summary><p>При угрозе жизни, внезапной сильной боли, выраженной одышке, потере сознания, сильном кровотечении или внезапных нарушениях речи и движений звоните 112.</p></details>
+          <details><summary>Нужно ли менять лекарства из-за результата анализа?<span>＋</span></summary><p>Не меняйте дозу и не прекращайте назначенное лечение самостоятельно. Обсудите результат и дальнейшие действия с врачом.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="emergency-banner" aria-labelledby="emergency-title">
+      <div class="container emergency-banner__inner">
+        <span class="emergency-banner__number">112</span>
+        <div><h2 id="emergency-title">Нужна срочная помощь?</h2><p>При симптомах, угрожающих жизни, не ждите консультации — звоните <a href="tel:112">112</a>.</p></div>
+        <span class="emergency-banner__arrow" aria-hidden="true">↗</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__top">
+      <a class="brand brand--footer" href="#top">
+        <span class="brand__mark" aria-hidden="true">+</span><span>Health<span>Care</span></span>
+      </a>
+      <p>Понятно о здоровье. Внимательно к человеку.</p>
+      <a class="footer__top-link" href="#top">Наверх ↑</a>
+    </div>
+    <div class="container footer__bottom">
+      <span>Информация на сайте носит общий характер и не заменяет консультацию врача.</span>
+      <a href="#faq">Частые вопросы</a>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
