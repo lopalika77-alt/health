@@ -4,49 +4,84 @@ const specialties = [
     group: "adult",
     audience: "Взрослым",
     description: "Первичная консультация при новых или общих жалобах. Помогает определить дальнейший маршрут.",
-    topics: "первичный прием общее самочувствие профилактика температура слабость"
+    topics: "первичный прием общее самочувствие профилактика температура слабость сон усталость",
+    tags: ["общие жалобы", "профилактика"]
   },
   {
     name: "Кардиолог",
     group: "adult",
     audience: "Взрослым",
     description: "Плановые вопросы о сердце, сосудах и наблюдении по уже установленным рекомендациям.",
-    topics: "сердце сосуды давление пульс кардиология"
+    topics: "сердце сосуды давление пульс кардиология",
+    tags: ["давление", "пульс"],
+    safety: "При сильной боли в груди, одышке и потере сознания звоните 112."
   },
   {
     name: "Педиатр",
     group: "child",
     audience: "Детям",
     description: "Вопросы здоровья ребёнка, профилактические осмотры и плановое наблюдение.",
-    topics: "ребенок дети подросток педиатрия"
+    topics: "ребенок дети подросток педиатрия",
+    tags: ["дети", "профилактика"]
   },
   {
     name: "Невролог",
     group: "adult",
     audience: "Взрослым",
     description: "Плановые вопросы о нервной системе, движении, чувствительности и повторяющейся головной боли.",
-    topics: "нервная система головная боль движение чувствительность неврология"
+    topics: "нервная система головная боль движение чувствительность неврология сон",
+    tags: ["головная боль", "сон"],
+    safety: "При внезапной слабости, нарушении речи или движений звоните 112."
   },
   {
     name: "Дерматолог",
     group: "all",
     audience: "Взрослым и детям",
     description: "Плановые вопросы о коже, волосах и ногтях.",
-    topics: "кожа волосы ногти сыпь дерматология"
+    topics: "кожа волосы ногти сыпь дерматология зуд",
+    tags: ["кожа", "сыпь"]
   },
   {
     name: "Эндокринолог",
     group: "adult",
     audience: "Взрослым",
     description: "Плановые вопросы о гормональной системе, обмене веществ и наблюдении.",
-    topics: "гормоны обмен веществ эндокринология"
+    topics: "гормоны обмен веществ эндокринология щитовидная железа вес усталость",
+    tags: ["гормоны", "обмен веществ"]
+  },
+  {
+    name: "Гастроэнтеролог",
+    group: "adult",
+    audience: "Взрослым",
+    description: "Плановые вопросы о пищеварении, животе и питании.",
+    topics: "живот пищеварение желудок кишечник питание гастроэнтерология",
+    tags: ["пищеварение", "питание"],
+    safety: "При сильной боли в животе, кровотечении или неукротимой рвоте звоните 112."
+  },
+  {
+    name: "Офтальмолог",
+    group: "all",
+    audience: "Взрослым и детям",
+    description: "Плановые вопросы о зрении, усталости глаз и профилактических осмотрах.",
+    topics: "зрение глаза офтальмолог усталость глаз",
+    tags: ["зрение", "глаза"]
+  },
+  {
+    name: "Психотерапевт",
+    group: "adult",
+    audience: "Взрослым",
+    description: "Разговор о тревоге, стрессе, сне и настроении. Подбор метода обсуждается со специалистом.",
+    topics: "тревога стресс настроение сон психотерапия психика",
+    tags: ["тревога", "сон"],
+    safety: "Если есть мысли о причинении вреда себе, не оставайтесь одни — звоните 112."
   },
   {
     name: "Не знаю, с чего начать",
     group: "adult",
     audience: "Начните с общего вопроса",
     description: "Терапевт или семейный врач часто помогает сориентироваться, если вопрос новый или направление пока неясно.",
-    topics: "не знаю куда обратиться непонятно общий вопрос помощь"
+    topics: "не знаю куда обратиться непонятно общий вопрос помощь",
+    tags: ["общий вопрос"]
   }
 ];
 
@@ -61,6 +96,7 @@ function initSpecialtyFinder() {
   const empty = document.querySelector("#specialty-empty");
   const resetButton = document.querySelector("#specialty-reset");
   const filters = [...document.querySelectorAll("[data-specialty-filter]")];
+  const topicButtons = [...document.querySelectorAll("[data-specialty-topic]")];
   if (!grid || !search || !count || !empty) return;
 
   let selectedFilter = "all";
@@ -71,7 +107,7 @@ function initSpecialtyFinder() {
       const matchesFilter = selectedFilter === "all" ||
         specialty.group === selectedFilter ||
         specialty.group === "all";
-      const searchableText = normalizeText(`${specialty.name} ${specialty.description} ${specialty.topics}`);
+      const searchableText = normalizeText(`${specialty.name} ${specialty.description} ${specialty.topics} ${(specialty.tags || []).join(" ")}`);
       return matchesFilter && (!query || searchableText.includes(query));
     });
 
@@ -95,6 +131,21 @@ function initSpecialtyFinder() {
       const description = document.createElement("p");
       description.textContent = specialty.description;
 
+      const tags = document.createElement("div");
+      tags.className = "specialty-card__tags";
+      (specialty.tags || []).forEach((tag) => {
+        const tagNode = document.createElement("span");
+        tagNode.textContent = tag;
+        tags.append(tagNode);
+      });
+      if (specialty.safety) {
+        const safety = document.createElement("span");
+        safety.className = "specialty-card__safety";
+        safety.textContent = "срочно — 112";
+        safety.title = specialty.safety;
+        tags.append(safety);
+      }
+
       const footer = document.createElement("div");
       footer.className = "specialty-card__footer";
       const note = document.createElement("span");
@@ -107,7 +158,7 @@ function initSpecialtyFinder() {
       arrow.textContent = "↗";
       link.append(arrow);
       footer.append(note, link);
-      card.append(meta, heading, description, footer);
+      card.append(meta, heading, description, tags, footer);
       grid.append(card);
     });
 
@@ -128,6 +179,32 @@ function initSpecialtyFinder() {
       selectedFilter = button.dataset.specialtyFilter;
       filters.forEach((filter) => {
         const isActive = filter === button;
+        filter.classList.toggle("is-active", isActive);
+        filter.setAttribute("aria-pressed", String(isActive));
+      });
+      render();
+    });
+  });
+
+  topicButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      search.value = button.dataset.specialtyTopic;
+      selectedFilter = "all";
+      filters.forEach((filter) => {
+        const isActive = filter.dataset.specialtyFilter === "all";
+        filter.classList.toggle("is-active", isActive);
+        filter.setAttribute("aria-pressed", String(isActive));
+      });
+      render();
+    });
+  });
+
+  topicButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      search.value = button.dataset.specialtyTopic;
+      selectedFilter = "all";
+      filters.forEach((filter) => {
+        const isActive = filter.dataset.specialtyFilter === "all";
         filter.classList.toggle("is-active", isActive);
         filter.setAttribute("aria-pressed", String(isActive));
       });
@@ -228,28 +305,352 @@ function initVisitChecklist() {
   renderItems("first");
 }
 
+function initQuestionBuilder() {
+  const input = document.querySelector("#question-input");
+  const addButton = document.querySelector("#question-add");
+  const list = document.querySelector("#question-list");
+  const empty = document.querySelector("#question-empty");
+  if (!input || !addButton || !list || !empty) return;
+
+  const examples = [
+    "Какова цель этого шага?",
+    "Когда ждать изменений или повторно связаться?",
+    "На что обратить внимание?"
+  ];
+  let exampleIndex = 0;
+
+  function updateEmpty() {
+    empty.hidden = list.children.length > 0;
+    if (!empty.hidden) {
+      empty.textContent = `Пока список пуст — можно добавить пример: «${examples[exampleIndex % examples.length]}».`;
+    }
+  }
+
+  function addQuestion(text) {
+    const clean = text.trim().slice(0, 140);
+    if (!clean) {
+      input.focus();
+      return;
+    }
+    const item = document.createElement("li");
+    const label = document.createElement("span");
+    label.textContent = clean;
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "question-builder__remove";
+    remove.setAttribute("aria-label", `Удалить вопрос: ${clean}`);
+    remove.textContent = "×";
+    remove.addEventListener("click", () => {
+      item.remove();
+      updateEmpty();
+    });
+    item.append(label, remove);
+    list.append(item);
+    input.value = "";
+    input.focus();
+    updateEmpty();
+  }
+
+  addButton.addEventListener("click", () => addQuestion(input.value));
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      addQuestion(input.value);
+    }
+  });
+
+  updateEmpty();
+}
+
 function initJournalFilters() {
   const filters = [...document.querySelectorAll("[data-journal-filter]")];
   const articles = [...document.querySelectorAll("[data-article-category]")];
+  const search = document.querySelector("#journal-search");
   const empty = document.querySelector("#journal-empty");
   if (!filters.length || !articles.length || !empty) return;
 
+  let activeCategory = "all";
+
+  function apply() {
+    const query = normalizeText(search ? search.value : "");
+    let visibleCount = 0;
+    articles.forEach((article) => {
+      const matchesCategory = activeCategory === "all" || article.dataset.articleCategory === activeCategory;
+      const text = normalizeText(article.textContent || "");
+      const matchesQuery = !query || text.includes(query);
+      const isVisible = matchesCategory && matchesQuery;
+      article.hidden = !isVisible;
+      if (isVisible) visibleCount += 1;
+    });
+    empty.hidden = visibleCount > 0;
+  }
+
   filters.forEach((button) => {
     button.addEventListener("click", () => {
-      const category = button.dataset.journalFilter;
-      let visibleCount = 0;
+      activeCategory = button.dataset.journalFilter;
       filters.forEach((filter) => {
         const isActive = filter === button;
         filter.classList.toggle("is-active", isActive);
         filter.setAttribute("aria-pressed", String(isActive));
       });
-      articles.forEach((article) => {
-        const isVisible = category === "all" || article.dataset.articleCategory === category;
-        article.hidden = !isVisible;
-        if (isVisible) visibleCount += 1;
-      });
-      empty.hidden = visibleCount > 0;
+      apply();
     });
+  });
+
+  search?.addEventListener("input", apply);
+}
+
+const WELLBEING_STORAGE_KEY = "healthcare-wellbeing-v1";
+
+function initWellbeing() {
+  const form = document.querySelector("#wellbeing-form");
+  const weekStrip = document.querySelector("#wellbeing-week");
+  const weekBadge = document.querySelector("#wellbeing-week-badge");
+  const weekHint = document.querySelector("#wellbeing-week-hint");
+  const status = document.querySelector("#wellbeing-status");
+  const reset = document.querySelector("#wellbeing-reset");
+  const summaryTitle = document.querySelector("#wellbeing-summary-title");
+  const summaryText = document.querySelector("#wellbeing-summary-text");
+  const spark = document.querySelector(".wellbeing-spark");
+  const sleep = document.querySelector("#wellbeing-sleep");
+  const sleepOut = document.querySelector("#wellbeing-sleep-out");
+  const energy = document.querySelector("#wellbeing-energy");
+  const energyOut = document.querySelector("#wellbeing-energy-out");
+  if (!form || !weekStrip || !weekBadge || !status || !sleep || !energy) return;
+
+  const emotionOptions = [...document.querySelectorAll(".emotion-option")];
+  const focusOptions = [...document.querySelectorAll(".focus-chip")];
+  const dayNames = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
+
+  function toKey(date) {
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, "0");
+    const d = String(date.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
+
+  function readEntries() {
+    try {
+      const parsed = JSON.parse(window.localStorage.getItem(WELLBEING_STORAGE_KEY) || "{}");
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch (error) {
+      return {};
+    }
+  }
+
+  function writeEntries(entries) {
+    try {
+      window.localStorage.setItem(WELLBEING_STORAGE_KEY, JSON.stringify(entries));
+      return true;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  let entries = readEntries();
+
+  function selectedEmotion() {
+    const active = emotionOptions.find((option) => option.getAttribute("aria-pressed") === "true");
+    if (!active) return null;
+    return {
+      value: Number(active.dataset.emotion),
+      emoji: active.dataset.emoji,
+      name: active.dataset.name
+    };
+  }
+
+  function selectedFocus() {
+    return focusOptions
+      .filter((option) => option.getAttribute("aria-pressed") === "true")
+      .map((option) => option.dataset.focus);
+  }
+
+  function updateOutputs() {
+    sleepOut.textContent = `${String(Number(sleep.value)).replace(".", ",")} ч`;
+    energyOut.textContent = `${energy.value} / 5`;
+  }
+
+  function lastSevenDays() {
+    const days = [];
+    const today = new Date();
+    today.setHours(12, 0, 0, 0);
+    for (let offset = 6; offset >= 0; offset -= 1) {
+      const date = new Date(today);
+      date.setDate(today.getDate() - offset);
+      days.push(date);
+    }
+    return days;
+  }
+
+  function renderWeek() {
+    const days = lastSevenDays();
+    const todayKey = toKey(days[days.length - 1]);
+    weekStrip.replaceChildren();
+    let count = 0;
+
+    days.forEach((date) => {
+      const key = toKey(date);
+      const entry = entries[key];
+      const day = document.createElement("div");
+      day.className = "week-day";
+      if (entry) {
+        day.classList.add("has-entry");
+        count += 1;
+      }
+      if (key === todayKey) day.classList.add("is-today");
+
+      const label = document.createElement("span");
+      label.className = "week-day__label";
+      label.textContent = key === todayKey ? "Сегодня" : dayNames[date.getDay()];
+
+      const dot = document.createElement("span");
+      dot.className = "week-day__dot";
+      dot.textContent = entry ? entry.emoji || "🙂" : "·";
+
+      const meta = document.createElement("span");
+      meta.className = "week-day__meta";
+      meta.textContent = entry ? `${String(entry.sleep).replace(".", ",")} ч` : "—";
+
+      day.append(label, dot, meta);
+      weekStrip.append(day);
+    });
+
+    const noun = count % 10 === 1 && count % 100 !== 11
+      ? "запись"
+      : count % 10 >= 2 && count % 10 <= 4 && (count % 100 < 12 || count % 100 > 14)
+        ? "записи"
+        : "записей";
+    weekBadge.textContent = `${count} ${noun}`;
+    if (weekHint) {
+      weekHint.textContent = count
+        ? "Нажмите на день ещё раз после обновления, чтобы записать новое самочувствие."
+        : "Добавьте первую запись — и здесь появится недельная картина.";
+    }
+    renderSummary(days);
+  }
+
+  function renderSummary(days) {
+    if (!summaryTitle || !summaryText) return;
+    const recent = days.map((date) => entries[toKey(date)]).filter(Boolean);
+    if (!recent.length) {
+      summaryTitle.textContent = "Готово к записи";
+      summaryText.textContent = "Вернитесь через несколько дней и посмотрите, как меняется ваше самочувствие.";
+      return;
+    }
+    const avgEmotion = recent.reduce((sum, entry) => sum + entry.emotion, 0) / recent.length;
+    const avgSleep = recent.reduce((sum, entry) => sum + entry.sleep, 0) / recent.length;
+    const avgEnergy = recent.reduce((sum, entry) => sum + entry.energy, 0) / recent.length;
+    summaryTitle.textContent = "Наблюдения за 7 дней";
+    summaryText.textContent = `Записей: ${recent.length}. Настроение в среднем ${avgEmotion.toFixed(1)} из 5, энергия — ${avgEnergy.toFixed(1)} из 5, сон — ${avgSleep.toFixed(1).replace(".", ",")} ч. Это ваши заметки, а не оценка здоровья: обсудите их с врачом, если хотите.`;
+
+    if (spark) {
+      const bars = [...spark.children];
+      const values = days.map((date) => {
+        const entry = entries[toKey(date)];
+        return entry ? entry.energy : 0;
+      });
+      bars.forEach((bar, index) => {
+        const value = values[index] || 0;
+        bar.style.setProperty("--h", `${value ? 18 + value * 15 : 8}%`);
+      });
+    }
+  }
+
+  emotionOptions.forEach((option) => {
+    option.addEventListener("click", () => {
+      emotionOptions.forEach((other) => {
+        other.setAttribute("aria-pressed", String(other === option));
+      });
+    });
+  });
+
+  focusOptions.forEach((option) => {
+    option.addEventListener("click", () => {
+      const isPressed = option.getAttribute("aria-pressed") === "true";
+      option.setAttribute("aria-pressed", String(!isPressed));
+    });
+  });
+
+  sleep.addEventListener("input", updateOutputs);
+  energy.addEventListener("input", updateOutputs);
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const emotion = selectedEmotion();
+    if (!emotion) {
+      status.textContent = "Выберите, как вы себя чувствуете, — это поможет сохранить запись.";
+      return;
+    }
+    const key = toKey(new Date());
+    entries[key] = {
+      emotion: emotion.value,
+      emoji: emotion.emoji,
+      name: emotion.name,
+      sleep: Number(sleep.value),
+      energy: Number(energy.value),
+      focus: selectedFocus()
+    };
+    const saved = writeEntries(entries);
+    status.textContent = saved
+      ? "День сохранён в этом браузере. Спасибо, что замечаете себя."
+      : "Не удалось сохранить в браузере — запись останется до закрытия страницы.";
+    renderWeek();
+  });
+
+  reset?.addEventListener("click", () => {
+    entries = {};
+    try {
+      window.localStorage.removeItem(WELLBEING_STORAGE_KEY);
+    } catch (error) {
+      // хранилище недоступно — достаточно очистить состояние страницы
+    }
+    emotionOptions.forEach((option) => option.setAttribute("aria-pressed", "false"));
+    focusOptions.forEach((option) => option.setAttribute("aria-pressed", "false"));
+    sleep.value = "7";
+    energy.value = "3";
+    updateOutputs();
+    status.textContent = "Дневник очищен.";
+    renderWeek();
+  });
+
+  updateOutputs();
+  renderWeek();
+}
+
+function initBreathing() {
+  const toggle = document.querySelector("#breathe-toggle");
+  const panel = document.querySelector(".breathe");
+  const caption = document.querySelector("#breathe-caption");
+  if (!toggle || !panel || !caption) return;
+
+  let timer = null;
+  let phase = 0;
+
+  function stop() {
+    if (timer) window.clearInterval(timer);
+    timer = null;
+    panel.classList.remove("is-running");
+    toggle.setAttribute("aria-pressed", "false");
+    toggle.textContent = "Начать дыхание";
+    caption.textContent = "Нажмите «Начать»";
+  }
+
+  function step() {
+    caption.textContent = phase % 2 === 0 ? "Вдох…" : "Выдох…";
+    phase += 1;
+  }
+
+  toggle.addEventListener("click", () => {
+    if (timer) {
+      stop();
+      return;
+    }
+    phase = 0;
+    panel.classList.add("is-running");
+    toggle.setAttribute("aria-pressed", "true");
+    toggle.textContent = "Остановить";
+    step();
+    timer = window.setInterval(step, 4000);
   });
 }
 
@@ -429,7 +830,10 @@ function initAvailabilityCheck() {
 
 initSpecialtyFinder();
 initVisitChecklist();
+initQuestionBuilder();
 initJournalFilters();
+initWellbeing();
+initBreathing();
 initNavigation();
 initContactForm();
 initAvailabilityCheck();
