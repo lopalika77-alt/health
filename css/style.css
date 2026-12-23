@@ -1323,9 +1323,13 @@ img { display: block; max-width: 100%; }
 .contact__form-heading > p:last-child { margin: 0; color: var(--ink-soft); font-size: 13px; }
 .contact__form-kicker { margin: 0; color: var(--green); font-size: 9px; font-weight: 800; letter-spacing: 1.2px; }
 .contact__field { display: grid; gap: 8px; margin-bottom: 18px; color: #45554a; font-size: 12px; font-weight: 750; }
-.contact__field input { width: 100%; min-height: 52px; padding: 12px 15px; border: 1px solid #dce2d8; border-radius: 12px; color: var(--ink); background: #fcfcf8; transition: border-color .18s ease, box-shadow .18s ease, background .18s ease; }
-.contact__field input:hover { border-color: #b7c5b7; }
-.contact__field input:focus { border-color: var(--green); outline: 0; background: var(--white); box-shadow: 0 0 0 4px rgba(22, 75, 58, .1); }
+.contact__field input,
+.contact__field textarea { width: 100%; min-height: 52px; padding: 12px 15px; border: 1px solid #dce2d8; border-radius: 12px; color: var(--ink); background: #fcfcf8; font: inherit; transition: border-color .18s ease, box-shadow .18s ease, background .18s ease; }
+.contact__field textarea { min-height: 140px; resize: vertical; font-weight: 400; line-height: 1.5; }
+.contact__field input:hover,
+.contact__field textarea:hover { border-color: #b7c5b7; }
+.contact__field input:focus,
+.contact__field textarea:focus { border-color: var(--green); outline: 0; background: var(--white); box-shadow: 0 0 0 4px rgba(22, 75, 58, .1); }
 .contact__verification { margin: 24px 0 19px; padding: 17px 18px 9px; border: 1px solid #e1e6dc; border-radius: 16px; background: #f8f9f4; }
 .contact__verification-title { margin: 0 0 3px; color: var(--ink); font-size: 12px; font-weight: 750; }
 .contact__verification-note { margin: 0; color: var(--ink-soft); font-size: 11px; line-height: 1.55; }

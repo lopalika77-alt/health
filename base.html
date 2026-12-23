@@ -527,7 +527,7 @@
         <div class="contact__intro">
           <p class="eyebrow"><span class="eyebrow__line"></span> ОБРАТНАЯ СВЯЗЬ</p>
           <h2>Остались <em>вопросы?</em></h2>
-          <p>Оставьте имя и email, если хотите, чтобы владелец сайта связался с вами.</p>
+          <p>Расскажите, по какому вопросу вы пишете, и оставьте контакты для ответа.</p>
           <p class="contact__notice">Форма предназначена только для общих вопросов о сайте. Не отправляйте симптомы, диагнозы или другие медицинские сведения.</p>
         </div>
         <div class="contact__panel">
@@ -535,8 +535,8 @@
           <form id="contact-form" data-endpoint="https://formsubmit.app/f/kp4xv4y6u8" data-sitekey="0x4AAAAAAG8wzt4XtordHJWj" method="post" hidden>
             <div class="contact__form-heading">
               <p class="contact__form-kicker">КОРОТКО И ПО ДЕЛУ</p>
-              <h3>Оставьте контакты</h3>
-              <p>Укажите имя и email — этого достаточно, чтобы ответить вам.</p>
+              <h3>Напишите нам</h3>
+              <p>Укажите тему обращения и оставьте сообщение — так нам будет проще ответить.</p>
             </div>
             <input type="hidden" name="_subject" value="Обращение с сайта HealthCare">
             <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
@@ -546,6 +546,12 @@
             <label class="contact__field">Email для ответа
               <input type="email" name="email" autocomplete="email" maxlength="254" required>
             </label>
+            <label class="contact__field">Тема обращения (необязательно)
+              <input type="text" name="topic" maxlength="100">
+            </label>
+            <label class="contact__field">Ваше сообщение
+              <textarea name="message" rows="5" maxlength="2000" placeholder="Напишите вопрос или оставьте заметку о сайте" required></textarea>
+            </label>
             <div class="contact__verification">
               <p class="contact__verification-title">Проверка безопасности</p>
               <p class="contact__verification-note">Обычно Cloudflare проверяет автоматически. Если появится запрос, нажмите галочку.</p>
@@ -554,9 +560,9 @@
             </div>
             <label class="contact__consent">
               <input type="checkbox" name="privacy_consent" value="yes" required>
-              <span>Я согласен(на) передать имя и email сервису FormSubmit.app для доставки обращения владельцу сайта. Сервис хранит отправленные данные до 30 дней. <a href="https://formsubmit.app/legal/privacy" target="_blank" rel="noopener noreferrer">Политика конфиденциальности FormSubmit.app</a>.</span>
+              <span>Я согласен(на) передать имя, email, тему и текст сообщения сервису FormSubmit.app для доставки обращения владельцу сайта. Сервис хранит отправленные данные до 30 дней. <a href="https://formsubmit.app/legal/privacy" target="_blank" rel="noopener noreferrer">Политика конфиденциальности FormSubmit.app</a>.</span>
             </label>
-            <button class="button contact__submit" id="contact-submit" type="submit" disabled>Отправить контакты <span aria-hidden="true">→</span></button>
+            <button class="button contact__submit" id="contact-submit" type="submit" disabled>Отправить сообщение <span aria-hidden="true">→</span></button>
           </form>
         </div>
       </div>

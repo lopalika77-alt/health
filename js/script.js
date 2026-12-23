@@ -710,8 +710,8 @@ function updateContactSubmitState() {
   if (contactCaptchaVerified) {
     status.dataset.state = "verified";
     status.textContent = isFormValid
-      ? "Проверка пройдена. Можно отправить контакты."
-      : "Проверка пройдена. Заполните имя, корректный email и подтвердите согласие.";
+      ? "Проверка пройдена. Можно отправить сообщение."
+      : "Проверка пройдена. Заполните имя, корректный email, текст сообщения и подтвердите согласие.";
   }
 }
 
